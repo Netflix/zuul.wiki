@@ -14,7 +14,7 @@ Zuul sits at the edge of the Netflix cloud and routes requests to multiple Amazo
 
 ### Filters
 
-Zuul's core user-facing functionality is provided by a series of [Filters](Filters), each of which defines a unique action within an HTTP request/response lifecycle.
+Zuul's core user-facing functionality is provided by a series of [[Filters]], each of which defines a unique action within an HTTP request/response lifecycle.
 
 
 ### Context
