@@ -26,6 +26,20 @@ The flexibility of Zuul [[Filters]] enabled us to build a lot of functionality w
 * Multiregion Resiliency - routing requests across AWS regions in order to diversify our ELB usage and move our edge closer to our members
 
 
+## Zuul Components
+
+Zuul contains multiple components:
+
+* [zuul-core](https://github.com/Netflix/zuul/zuul-core) - library which contains the core functionality of compiling and executing [[Filters]]
+
+* [zuul-webapp-simple](https://github.com/Netflix/zuul/zuul-webapp-simple) - webapp which shows a simple example of how to build an application with zuul-core
+
+* [zuul-netflix](https://github.com/Netflix/zuul/zuul-netflix) - library which adds other NetflixOSS components to Zuul - using Ribbon for routing requests, for example.
+
+* [zuul-webapp-netflix](https://github.com/Netflix/zuul/zuul-webapp-netflix) - webapp which packages zuul-core and zuul-netflix together into an easy to use package
+
+
+
 ## Key Zuul Concepts
 
 ### Filters
