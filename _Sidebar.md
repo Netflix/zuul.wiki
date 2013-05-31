@@ -1,2 +1,5 @@
 * [[Home]]
-* [[Filters]]
+* [[Getting Started]]
+* [[How It Works]]
+* [[How To Use]]
+** [[Filters]]
