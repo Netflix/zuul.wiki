@@ -7,7 +7,20 @@ Zuul sits at the edge of the Netflix cloud and routes requests to multiple Amazo
 
 ## Why did we build Zuul?
 
-(OAuth, multiple ASGs, ELBs, DNS, etc.)
+The volume and diversity of Netflix API traffic ensures that production issues arise quickly and without warning.  We needed a system that would allow us to rapidly change behavior in order to react to these situations.
+
+The flexibility of Zuul [[Filters]] enabled us to build a lot of functionality within our edge service, such as:
+
+* Authentication and Security - identifying authentication requirements for each resource and rejecting requests that do not satisfy them.
+
+* Insights
+* Stress Testing
+* Canary Testing
+* Dynamic Routing
+* Load Shedding
+* Security
+* Static Response handling
+* Multiregion Resiliency 
 
 
 ## Key Zuul Concepts
