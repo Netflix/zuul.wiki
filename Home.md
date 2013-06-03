@@ -37,14 +37,3 @@ Zuul contains multiple components:
 * [zuul-netflix](https://github.com/Netflix/zuul/zuul-netflix) - library which adds other NetflixOSS components to Zuul - using Ribbon for routing requests, for example.
 
 * [zuul-webapp-netflix](https://github.com/Netflix/zuul/zuul-webapp-netflix) - webapp which packages zuul-core and zuul-netflix together into an easy to use package
-
-
-
-## Key Zuul Concepts
-
-### Filters
-
-Zuul's core user-facing functionality is provided by a series of [[Filters]], each of which defines a unique action within an HTTP request/response lifecycle.
-
-
-### Context
