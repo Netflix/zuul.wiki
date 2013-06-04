@@ -1,0 +1,1 @@
+![zuul-physical-arch.png](http://netflix.github.io/zuul/images/zuul-physical-arch.png)
