@@ -24,3 +24,8 @@ There are several standard Filter types that correspond to the typical lifecycle
 * __ERROR__ Filters execute when an error occurs during one of the other phases.
 
 Alongside the default Filter flow, Zuul allows us to create custom filter types and execute them explicitly.  For example, we have a custom STATIC type that generates a response within Zuul instead of forwarding the request to an origin.  We have a few use cases for this, one of which is internal endpoints that contain debug data about a particular Zuul instance.
+
+
+## Zuul Request Lifecycle
+
+![zuul-request-lifecycle.png](http://netflix.github.io/zuul/images/zuul-request-lifecycle.png)
