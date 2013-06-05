@@ -9,7 +9,7 @@ Zuul sits at the edge of the Netflix cloud and routes requests to multiple Amazo
 
 The volume and diversity of Netflix API traffic ensures that production issues arise quickly and without warning.  We needed a system that would allow us to rapidly change behavior in order to react to these situations.
 
-The flexibility of Zuul [[Filters]] enabled us to build a lot of functionality within our edge service, such as:
+The flexibility of Zuul Filters enabled us to build a lot of functionality within our edge service, such as:
 
 * Authentication and Security - identifying authentication requirements for each resource and rejecting requests that do not satisfy them.
 
