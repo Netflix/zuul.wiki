@@ -14,6 +14,9 @@ After compilation you will see a message like this:
 
 By default zuul-simple-webapp uses apache.org as the origin.  You can verify this by accessing http://localhost:8080 in a browser.
 
+
+## Debug Logging
+
 Verbose debug logging for Zuul is enabled by default.
 
 Lines that begin with __ZUUL_DEBUG__ show diagnostics about Zuul itself - typically details on running Filters and modifying the RequestContext:
@@ -70,17 +73,17 @@ REQUEST_DEBUG::ZUUL::> Accept-Charset  ISO-8859-1,utf-8;q=0.7,*;q=0.3
 REQUEST_DEBUG::ZUUL::> If-None-Match  "90a0-4deae5495ba47"
 REQUEST_DEBUG::ZUUL::> If-Modified-Since  Sun, 09 Jun 2013 01:10:31 GMT
 REQUEST_DEBUG::ZUUL:: > GET  /?null HTTP/1.1
-REQUEST_DEBUG::ZUUL::> 
-REQUEST_DEBUG::ORIGIN_RESPONSE:: < Date, Sun, 09 Jun 2013 02:09:19 GMT
-REQUEST_DEBUG::ORIGIN_RESPONSE:: < Keep-Alive, timeout=5, max=100
-REQUEST_DEBUG::ORIGIN_RESPONSE:: < ETag, "90a0-4deae5495ba47"
-REQUEST_DEBUG::ORIGIN_RESPONSE:: < Expires, Sun, 09 Jun 2013 03:09:19 GMT
-REQUEST_DEBUG::ORIGIN_RESPONSE:: < Cache-Control, max-age=3600
-REQUEST_DEBUG::OUTBOUND: <  Date:Sun, 09 Jun 2013 02:09:19 GMT
-REQUEST_DEBUG::OUTBOUND: <  Keep-Alive:timeout=5, max=100
-REQUEST_DEBUG::OUTBOUND: <  ETag:"90a0-4deae5495ba47"
-REQUEST_DEBUG::OUTBOUND: <  Expires:Sun, 09 Jun 2013 03:09:19 GMT
-REQUEST_DEBUG::OUTBOUND: <  Cache-Control:max-age=3600
+REQUEST_DEBUG::ZUUL::>
+REQUEST_DEBUG::ORIGIN_RESPONSE:: > Date, Sun, 09 Jun 2013 02:09:19 GMT
+REQUEST_DEBUG::ORIGIN_RESPONSE:: > Keep-Alive, timeout=5, max=100
+REQUEST_DEBUG::ORIGIN_RESPONSE:: > ETag, "90a0-4deae5495ba47"
+REQUEST_DEBUG::ORIGIN_RESPONSE:: > Expires, Sun, 09 Jun 2013 03:09:19 GMT
+REQUEST_DEBUG::ORIGIN_RESPONSE:: > Cache-Control, max-age=3600
+REQUEST_DEBUG::OUTBOUND: >  Date:Sun, 09 Jun 2013 02:09:19 GMT
+REQUEST_DEBUG::OUTBOUND: >  Keep-Alive:timeout=5, max=100
+REQUEST_DEBUG::OUTBOUND: >  ETag:"90a0-4deae5495ba47"
+REQUEST_DEBUG::OUTBOUND: >  Expires:Sun, 09 Jun 2013 03:09:19 GMT
+REQUEST_DEBUG::OUTBOUND: >  Cache-Control:max-age=3600
 </pre>
 
 
