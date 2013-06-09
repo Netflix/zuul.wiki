@@ -4,9 +4,15 @@
 
 [DynamicBooleanProperty]: http://netflix.github.io/archaius/archaius-core-javadoc/com/netflix/config/DynamicBooleanProperty.html
 
+[DebugFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugFilter.groovy
+
 [PreDecorationFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/PreDecorationFilter.groovy
 
 [SimpleHostRoutingFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/routing/SimpleHostRoutingFilter.groovy
+
+[ZuulServlet]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/http/ZuulServlet.java
+
+[ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
 
 
 
@@ -31,11 +37,56 @@ By default zuul-simple-webapp uses apache.org as the origin.  You can verify thi
 
 You see that we passed the `zuul.script.root` property to [zuul-simple-webapp][] in order to make it work.
 
-[zuul-simple-webapp/src/main/filters](https://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __preProcess__, __routing__, and __postProcess__ directories for each primary Filter type, respectively.
+[zuul-simple-webapp/src/main/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __preProcess__, __routing__, and __postProcess__ directories for each primary Filter type, respectively.
 
-Here is the sequence of Filter execution:
+[web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declares a few key parts:
 
-1) [DebugFilter](https://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugFilter.groovy) executes (since the [DynamicBooleanProperty][] `routingDebug` defaults to `true`) and enables Zuul route and request debugging:
+* [StartServer](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java) as a `ServletContextListener` that initializes the app.
+* [ZuulServlet][] is a servlet that matches all requests.  It performs the core Zuul Filter flow of executing __pre__, __routing__, and __post__ Filters.
+* [ContextLifecycleFilter][] is a servlet filter matching all requests.  It cleans up the `RequestContext` after each request, ensuring isolation. 
+
+```xml
+<listener>
+    <listener-class>com.netflix.zuul.StartServer</listener-class>
+</listener>
+
+<servlet>
+    <servlet-name>Zuul</servlet-name>
+    <servlet-class>com.netflix.zuul.http.ZuulServlet</servlet-class>
+</servlet>
+
+<servlet-mapping>
+    <servlet-name>Zuul</servlet-name>
+    <url-pattern>/*</url-pattern>
+</servlet-mapping>
+
+<filter>
+    <filter-name>ContextLifecycleFilter</filter-name>
+    <filter-class>com.netflix.zuul.context.ContextLifecycleFilter</filter-class>
+</filter>
+<filter-mapping>
+    <filter-name>ContextLifecycleFilter</filter-name>
+    <url-pattern>/*</url-pattern>
+</filter-mapping>
+```
+
+
+
+
+## zuul-simple-webapp Filter Execution Flow
+
+### 1. [DebugFilter][] executes with type "pre" and filterOrder 10000
+
+`shouldFilter()` evaluates to __true__ since the [DynamicBooleanProperty][] `routingDebug` defaults to __true__.  If `routingDebug` was changed to default to __false__ it could be enabled by passing the HTTP parameter "d=true".
+
+```java
+boolean shouldFilter() {
+    if ("true".equals(RequestContext.getCurrentContext().getRequest().getParameter(debugParameter.get()))) return true;
+    return routingDebug.get();
+}
+```
+
+`run()` enables Zuul route and request debugging:
 
 ```java
 Object run() {
@@ -46,7 +97,17 @@ Object run() {
 }
 ```
 
-2) [PreDecorationFilter][] sets the origin host (via [RequestContext.html.setRouteHost()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#setRouteHost(java.net.URL\))) and adds a Cache-Control header to pass along (via [RequestContext.html.addZuulRequestHeader()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#addZuulRequestHeader(java.lang.String,%20java.lang.String\)))
+### 2. [PreDecorationFilter][] executes with type "pre" and filterOrder 5
+
+`shouldFilter()` is always __true__:
+
+```java
+boolean shouldFilter() {
+    return true;
+}
+```
+
+`run()` sets the origin host (via [RequestContext.html.setRouteHost()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#setRouteHost(java.net.URL\))) and adds a Cache-Control header to pass along (via [RequestContext.html.addZuulRequestHeader()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#addZuulRequestHeader(java.lang.String,%20java.lang.String\)))
 
 ```java
 Object run() {
@@ -60,7 +121,7 @@ Object run() {
 }
 ```
 
-3) [DebugRequestFilter](https://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with `type` __pre__ and `filterOrder` __10000__.
+3. [DebugRequestFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ (since [Debug.debugRequest()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/Debug.html#debugRequest(\)) was set to true by [DebugFilter][]:
 
@@ -83,7 +144,7 @@ Object run() {
 }
 ```
 
-### 4. [SimpleHostRoutingFilter][] executes with `filterOrder` 100.
+### 4. [SimpleHostRoutingFilter][] executes with type "routing" and filterOrder 100
 
 `shouldFilter` evaluates to __true__ since the `routeHost` was set by [PreDecorationFilter][] and `sendZuulResponse` defaults to __true__:
 
@@ -93,7 +154,7 @@ boolean shouldFilter() {
 }
 ```
 
-###  5. [SendResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type `post` and `filterOrder` 1000.
+###  5. [SendResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
 
 `shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRoutingFilter][].
 
@@ -114,9 +175,9 @@ Object run() {
 }
 ```
 
-###  6. [StatsFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/StatsFilter.groovy) executes with type `post` and `filterOrder` 2000.
+###  6. [StatsFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/StatsFilter.groovy) executes with type "post" and filterOrder 2000
 
-`shouldFilter` is hardcoded to true as we always want to log the stats if they exist.
+`shouldFilter` is hardcoded to __true__ as we always want to log the stats if they exist.
 
 `run` logs the routing and request stats to stout:
 
