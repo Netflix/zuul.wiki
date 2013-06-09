@@ -3,4 +3,5 @@
 * [[How It Works]]
 * [[How We Use Zuul At Netflix]]
 * [[How To Use]]
+  * [[zuul-simple-webapp]]
   * [[Writing Filters]]
