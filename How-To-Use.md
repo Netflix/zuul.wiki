@@ -14,6 +14,9 @@
 
 [ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
 
+[StartServer]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java
+
+
 
 
 ## Running zuul-simple-webapp
@@ -30,7 +33,7 @@ After compilation you will see a message like this:
 
 `> Building > :zuul-simple-webapp:jettyRun > Running at http://localhost:8080//`
 
-By default zuul-simple-webapp uses apache.org as the origin.  You can verify this by accessing http://localhost:8080 in a browser.
+By default zuul-simple-webapp uses [apache.org](http://apache.org) as the origin.  You can verify this by accessing http://localhost:8080 in a browser.
 
 
 ## Examining zuul-simple-webapp
@@ -39,9 +42,11 @@ You see that we passed the `zuul.script.root` property to [zuul-simple-webapp][]
 
 [zuul-simple-webapp/src/main/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __preProcess__, __routing__, and __postProcess__ directories for each primary Filter type, respectively.
 
-[web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declares a few key parts:
+### [web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declarations
 
-* [StartServer](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java) as a `ServletContextListener` that initializes the app.
+web.xml configures a few things:
+
+* [StartServer][] as a `ServletContextListener` that initializes the app.
 * [ZuulServlet][] is a servlet that matches all requests.  It performs the core Zuul Filter flow of executing __pre__, __routing__, and __post__ Filters.
 * [ContextLifecycleFilter][] is a servlet filter matching all requests.  It cleans up the `RequestContext` after each request, ensuring isolation. 
 
@@ -70,7 +75,30 @@ You see that we passed the `zuul.script.root` property to [zuul-simple-webapp][]
 </filter-mapping>
 ```
 
+### [StartServer][] initialization
 
+`StartServer` first sets the `FilterLoader`'s compiler as a [GroovyCompiler](http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/groovy/GroovyCompiler.java) instance.
+
+```java
+FilterLoader.getInstance().setCompiler(new GroovyCompiler());
+```
+
+The compiler can be set to any implementation of [DynamicCodeCompiler](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/DynamicCodeCompiler.html) that is capable of converting Files or named code snippets into Class instances.
+
+We then initialize the `FilterFileManager` to look for Groovy files on the filesystem in the specified __pre__, __routing__, and __post__ directories every 5 seconds.
+
+```java
+final String scriptRoot = System.getProperty("zuul.script.root");
+try {
+    FilterFileManager.setFilenameFilter(new GroovyFileFilter());
+    FilterFileManager.init(5,
+            scriptRoot + "/preProcess",
+            scriptRoot + "/routing",
+            scriptRoot + "/postProcess");
+} catch (Exception e) {
+    throw new RuntimeException(e);
+}
+```
 
 
 ## zuul-simple-webapp Filter Execution Flow
@@ -121,7 +149,7 @@ Object run() {
 }
 ```
 
-3. [DebugRequestFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
+### 3. [DebugRequestFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ (since [Debug.debugRequest()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/Debug.html#debugRequest(\)) was set to true by [DebugFilter][]:
 
@@ -144,7 +172,12 @@ Object run() {
 }
 ```
 
-### 4. [SimpleHostRoutingFilter][] executes with type "routing" and filterOrder 100
+### 4. [javaPreFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L68) executes with type "pre" and filterOrder 50000
+
+This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
+
+
+### 5. [SimpleHostRoutingFilter][] executes with type "routing" and filterOrder 100
 
 `shouldFilter` evaluates to __true__ since the `routeHost` was set by [PreDecorationFilter][] and `sendZuulResponse` defaults to __true__:
 
@@ -154,7 +187,7 @@ boolean shouldFilter() {
 }
 ```
 
-###  5. [SendResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
+###  6. [SendResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
 
 `shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRoutingFilter][].
 
@@ -175,7 +208,7 @@ Object run() {
 }
 ```
 
-###  6. [StatsFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/StatsFilter.groovy) executes with type "post" and filterOrder 2000
+###  7. [StatsFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/StatsFilter.groovy) executes with type "post" and filterOrder 2000
 
 `shouldFilter` is hardcoded to __true__ as we always want to log the stats if they exist.
 
@@ -187,6 +220,11 @@ Object run() {
     dumpRequestDebug()
 }
 ```
+
+### 8. [javaPostFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L92) executes with type "post" and filterOrder 50000
+
+This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
+
 
 ## Debug Logging
 
