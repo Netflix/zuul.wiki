@@ -68,6 +68,3 @@ REQUEST_DEBUG::OUTBOUND: >  ETag:"90a0-4deae5495ba47"
 REQUEST_DEBUG::OUTBOUND: >  Expires:Sun, 09 Jun 2013 03:09:19 GMT
 REQUEST_DEBUG::OUTBOUND: >  Cache-Control:max-age=3600
 </pre>
-
-
-## Running zuul-netflix-webapp
