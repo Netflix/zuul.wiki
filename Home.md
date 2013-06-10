@@ -4,6 +4,8 @@ Zuul is an edge service built to enable dynamic routing, monitoring, resiliency 
 
 Zuul sits at the edge of the Netflix cloud and routes requests to multiple Amazon Auto Scaling Groups as appropriate.  Zuul has been accepting 100% of Netflix API traffic since May of 2012, and is currently being integrated with multiple other Netflix services.
 
+To dive right in: [[Getting Started]]
+
 
 ## Why did we build Zuul?
 
@@ -24,6 +26,8 @@ The flexibility of Zuul Filters enabled us to build a lot of functionality withi
 * Static Response handling - building some responses directly at the edge instead of forwarding them to an internal cluster
 
 * Multiregion Resiliency - routing requests across AWS regions in order to diversify our ELB usage and move our edge closer to our members
+
+For more details: [[How We Use Zuul At Netflix]]
 
 
 ## Zuul Components
