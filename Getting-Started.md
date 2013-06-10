@@ -69,3 +69,7 @@ To do a clean build:
 ```
 $ ./gradlew clean build
 ```
+
+## Running
+
+We suggest that you run our simple example webapp first: [[zuul-simple-webapp]]
