@@ -9,9 +9,9 @@ To dive right in: [[Getting Started]]
 
 ## Why did we build Zuul?
 
-The volume and diversity of Netflix API traffic ensures that production issues arise quickly and without warning.  We needed a system that would allow us to rapidly change behavior in order to react to these situations.
+The volume and diversity of Netflix API traffic sometimes results in production issues arise quickly and without warning.  We need a system that allows us to rapidly change behavior in order to react to these situations.
 
-The flexibility of Zuul Filters enabled us to build a lot of functionality within our edge service, such as:
+Zuul uses a range of different types of filters that enables us to quickly and nimbly apply functionality to our edge service.  These filters help us perform the following functions:
 
 * Authentication and Security - identifying authentication requirements for each resource and rejecting requests that do not satisfy them.
 
