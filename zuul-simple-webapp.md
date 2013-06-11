@@ -4,11 +4,11 @@
 
 [DynamicBooleanProperty]: http://netflix.github.io/archaius/archaius-core-javadoc/com/netflix/config/DynamicBooleanProperty.html
 
-[DebugFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugFilter.groovy
+[Debug]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/pre/Debug.groovy
 
-[PreDecorationFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/PreDecorationFilter.groovy
+[PreDecoration]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/pre/PreDecoration.groovy
 
-[SimpleHostRoutingFilter]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/routing/SimpleHostRoutingFilter.groovy
+[SimpleHostRequest]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/route/SimpleHostRequest.groovy
 
 [ZuulServlet]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/http/ZuulServlet.java
 
@@ -27,7 +27,7 @@ The best way to understand it is to load it into your environment, run it, modif
 
 On a Mac or unix-like environment, cd into the `zuul-simple-webapp` directory and run this command:
 
-``gradle jettyRun -Dzuul.script.root=`pwd`/src/main/filters``
+`gradle jettyRun`
 
 After compilation you will see a message like this:
 
@@ -38,9 +38,9 @@ By default zuul-simple-webapp uses [apache.org](http://apache.org) as the origin
 
 ## Examining zuul-simple-webapp
 
-You see that we passed the `zuul.script.root` property to [zuul-simple-webapp][] in order to make it work.
+In `build.gradle` we set the `zuul.filter.root` system property to `src/main/filters` in order to make it work.
 
-[zuul-simple-webapp/src/main/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __preProcess__, __routing__, and __postProcess__ directories for each primary Filter type, respectively.
+[zuul-simple-webapp/src/main/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __pre__, __route__, and __post__ directories for each primary Filter type, respectively.
 
 ### [web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declarations
 
@@ -88,13 +88,13 @@ The compiler can be set to any implementation of [DynamicCodeCompiler](http://ne
 We then initialize the `FilterFileManager` to look for Groovy files on the filesystem in the specified __pre__, __routing__, and __post__ directories every 5 seconds.
 
 ```java
-final String scriptRoot = System.getProperty("zuul.script.root");
+final String scriptRoot = System.getProperty("zuul.filter.root");
 try {
     FilterFileManager.setFilenameFilter(new GroovyFileFilter());
     FilterFileManager.init(5,
-            scriptRoot + "/preProcess",
-            scriptRoot + "/routing",
-            scriptRoot + "/postProcess");
+            scriptRoot + "/pre",
+            scriptRoot + "/route",
+            scriptRoot + "/post");
 } catch (Exception e) {
     throw new RuntimeException(e);
 }
@@ -103,7 +103,7 @@ try {
 
 ## zuul-simple-webapp Filter Execution Flow
 
-### 1. [DebugFilter][] executes with type "pre" and filterOrder 10000
+### 1. [Debug][] executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ since the [DynamicBooleanProperty][] `routingDebug` defaults to __true__.  If `routingDebug` was changed to default to __false__ it could be enabled by passing the HTTP parameter "d=true".
 
@@ -125,7 +125,7 @@ Object run() {
 }
 ```
 
-### 2. [PreDecorationFilter][] executes with type "pre" and filterOrder 5
+### 2. [PreDecoration][] executes with type "pre" and filterOrder 5
 
 `shouldFilter()` is always __true__:
 
@@ -149,7 +149,7 @@ Object run() {
 }
 ```
 
-### 3. [DebugRequestFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
+### 3. [DebugRequest](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ (since [Debug.debugRequest()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/Debug.html#debugRequest(\)) was set to true by [DebugFilter][]:
 
@@ -177,7 +177,7 @@ Object run() {
 This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
 
 
-### 5. [SimpleHostRoutingFilter][] executes with type "routing" and filterOrder 100
+### 5. [SimpleHostRequest][] executes with type "routing" and filterOrder 100
 
 `shouldFilter` evaluates to __true__ since the `routeHost` was set by [PreDecorationFilter][] and `sendZuulResponse` defaults to __true__:
 
@@ -187,9 +187,9 @@ boolean shouldFilter() {
 }
 ```
 
-###  6. [SendResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
+###  6. [SendResponse](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
 
-`shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRoutingFilter][].
+`shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRequest][].
 
 ```java
 boolean shouldFilter() {
@@ -208,7 +208,7 @@ Object run() {
 }
 ```
 
-###  7. [StatsFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/StatsFilter.groovy) executes with type "post" and filterOrder 2000
+###  7. [Stats](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/post/Stats.groovy) executes with type "post" and filterOrder 2000
 
 `shouldFilter` is hardcoded to __true__ as we always want to log the stats if they exist.
 
