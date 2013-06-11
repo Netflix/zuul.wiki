@@ -16,8 +16,8 @@
 
 ### Cassandra Schema
 These are the Cassandra commands we use to create our Cassandra Keyspaces and column families for Zuul:
-`create keyspace zuul_scripts with placement_strategy =`
-`'org.apache.cassandra.locator.NetworkTopologyStrategy' and strategy_options=[{eu-west:3, us-east:3}];`
+``create keyspace zuul_scripts with placement_strategy =
+``'org.apache.cassandra.locator.NetworkTopologyStrategy' and strategy_options=[{eu-west:3, us-east:3}];
 
 
 create column family zuul_filter_indices with comparator = 'UTF8Type' and key_validation_class = 'UTF8Type'`
