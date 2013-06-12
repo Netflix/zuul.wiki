@@ -27,7 +27,7 @@ The best way to understand it is to load it into your environment, run it, modif
 
 On a Mac or unix-like environment, cd into the `zuul-simple-webapp` directory and run this command:
 
-`gradle jettyRun`
+`../gradlew jettyRun`
 
 After compilation you will see a message like this:
 
