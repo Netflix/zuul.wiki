@@ -1,8 +1,6 @@
 ## What is Zuul?
 
-Zuul is an edge service application built to enable dynamic routing, monitoring, resiliency and security.
-
-Zuul sits at the edge of the Netflix cloud and routes requests to multiple Amazon Auto Scaling Groups as appropriate.  Zuul handles 100% of Netflix API traffic and is currently being integrated with multiple other Netflix services.
+Zuul is the front door for all requests from devices and web sites to the backend of the Netflix streaming application.  As an edge service application, Zuul is built to enable dynamic routing, monitoring, resiliency and security.  It also has the ability to route requests to multiple Amazon Auto Scaling Groups as appropriate.  
 
 To dive right in: [[Getting Started]]
 
