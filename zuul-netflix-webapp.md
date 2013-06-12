@@ -28,4 +28,4 @@ origin.zuul.client.Port=
 
 ## Filter Storage
 
-### Cassandra Schema
+We store our Zuul filters in Cassandra.  [ZuulFilterPoller](http://github.com/Netflix/zuul/blob/master/zuul-netflix/src/main/java/com/netflix/zuul/scriptManager/ZuulFilterPoller.java) runs at a scheduled interval on each node and downloads any updated filters to disk via [ZuulFilterDAOCassandra](http://github.com/Netflix/zuul/blob/master/zuul-netflix/src/main/java/com/netflix/zuul/scriptManager/ZuulFilterDAOCassandra.java).  [FilterFileManager](http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/FilterFileManager.java) then compiles and stores the filters in memory in order to apply them to each request.
