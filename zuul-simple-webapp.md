@@ -103,7 +103,7 @@ try {
 
 ## zuul-simple-webapp Filter Execution Flow
 
-### 1. [Debug][] executes with type "pre" and filterOrder 10000
+### 1. [Debug][] executes with type "pre" and filterOrder 1
 
 `shouldFilter()` evaluates to __true__ since the [DynamicBooleanProperty][] `routingDebug` defaults to __true__.  If `routingDebug` was changed to default to __false__ it could be enabled by passing the HTTP parameter "d=true".
 
