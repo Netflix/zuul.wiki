@@ -40,7 +40,7 @@ By default zuul-simple-webapp uses [apache.org](http://apache.org) as the origin
 
 In `build.gradle` we set the `zuul.filter.root` system property to `src/main/filters` in order to make it work.
 
-[zuul-simple-webapp/src/main/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/filters) is a standard layout for Zuul Filters, containing __pre__, __route__, and __post__ directories for each primary Filter type, respectively.
+[zuul-simple-webapp/src/main/groovy/filters](http://github.com/Netflix/zuul/tree/master/zuul-simple-webapp/src/main/groovy/filters) is a standard layout for Zuul Filters, containing __pre__, __route__, and __post__ directories for each primary Filter type, respectively.
 
 ### [web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declarations
 
