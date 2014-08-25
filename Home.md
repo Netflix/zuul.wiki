@@ -32,10 +32,10 @@ For more details: [[How We Use Zuul At Netflix]]
 
 Zuul contains multiple components:
 
-* [zuul-core](https://github.com/Netflix/zuul/tree/master/zuul-core) - library which contains the core functionality of compiling and executing [[Filters]]
+* [zuul-core](https://github.com/Netflix/zuul/tree/1.x/zuul-core) - library which contains the core functionality of compiling and executing [[Filters]]
 
-* [zuul-simple-webapp](https://github.com/Netflix/zuul/tree/master/zuul-simple-webapp) - webapp which shows a simple example of how to build an application with zuul-core
+* [zuul-simple-webapp](https://github.com/Netflix/zuul/tree/1.x/zuul-simple-webapp) - webapp which shows a simple example of how to build an application with zuul-core
 
-* [zuul-netflix](https://github.com/Netflix/zuul/tree/master/zuul-netflix) - library which adds other NetflixOSS components to Zuul - using Ribbon for routing requests, for example.
+* [zuul-netflix](https://github.com/Netflix/zuul/tree/1.x/zuul-netflix) - library which adds other NetflixOSS components to Zuul - using Ribbon for routing requests, for example.
 
-* [zuul-netflix-webapp](https://github.com/Netflix/zuul/tree/master/zuul-netflix-webapp) - webapp which packages zuul-core and zuul-netflix together into an easy to use package
+* [zuul-netflix-webapp](https://github.com/Netflix/zuul/tree/1.x/zuul-netflix-webapp) - webapp which packages zuul-core and zuul-netflix together into an easy to use package
