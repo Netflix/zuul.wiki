@@ -14,7 +14,7 @@
 
 [ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
 
-[StartServer]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java
+[StartServer]: https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java
 
 
 
