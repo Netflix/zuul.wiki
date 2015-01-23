@@ -10,7 +10,7 @@
 
 [SimpleHostRequest]: http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/route/SimpleHostRequest.groovy
 
-[ZuulServlet]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/http/ZuulServlet.java
+[ZuulServlet]: https://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/java/com/netflix/zuul/http/ZuulServlet.java
 
 [ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
 
