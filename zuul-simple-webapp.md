@@ -1,12 +1,12 @@
-[zuul-simple-webapp]: https://github.com/Netflix/zuul/tree/1.x/zuul-netflix-webapp
+[zuul-simple-webapp]: https://github.com/Netflix/zuul/tree/1.x/zuul-simple-webapp
 
 [zuul-core]: https://github.com/Netflix/zuul/tree/1.x/zuul-core
 
 [DynamicBooleanProperty]: http://netflix.github.io/archaius/archaius-core-javadoc/com/netflix/config/DynamicBooleanProperty.html
 
-[Debug]: https://github.com/Netflix/zuul/blob/1.x/zuul-netflix-webapp/src/main/groovy/filters/pre/Debug.groovy
+[Debug]: https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/pre/Debug.groovy
 
-[PreDecoration]: https://github.com/Netflix/zuul/blob/1.x/zuul-netflix-webapp/src/main/groovy/filters/pre/PreDecoration.groovy
+[PreDecoration]: https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/pre/PreDecoration.groovy
 
 [ZuulHostRequest]: https://github.com/Netflix/zuul/blob/1.x/zuul-netflix-webapp/src/main/groovy/filters/route/ZuulHostRequest.groovy
 
