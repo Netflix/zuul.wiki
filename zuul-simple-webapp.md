@@ -33,7 +33,7 @@ After compilation you will see a message like this:
 
 `> Building > :zuul-simple-webapp:jettyRun > Running at http://localhost:8080//`
 
-By default zuul-simple-webapp uses [apache.org](http://apache.org) as the origin.  You can verify this by accessing http://localhost:8080 in a browser.
+By default zuul-simple-webapp uses [apache.org](http://apache.org) as the origin.  You can verify this by accessing [http://localhost:8080](http://localhost:8080) in a browser.
 
 
 ## Examining zuul-simple-webapp
