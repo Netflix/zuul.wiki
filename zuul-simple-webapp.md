@@ -208,7 +208,7 @@ Object run() {
 }
 ```
 
-###  7. [Stats](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/post/Stats.groovy) executes with type "post" and filterOrder 2000
+###  7. [Stats](https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/post/Stats.groovy) executes with type "post" and filterOrder 2000
 
 `shouldFilter` is hardcoded to __true__ as we always want to log the stats if they exist.
 
