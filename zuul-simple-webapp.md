@@ -12,7 +12,7 @@
 
 [ZuulServlet]: https://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/java/com/netflix/zuul/http/ZuulServlet.java
 
-[ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
+[ContextLifecycleFilter]: http://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/java/com/netflix/zuul/context/ContextLifecycleFilter.java
 
 [StartServer]: https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java
 
@@ -42,7 +42,7 @@ In `build.gradle` we set the `zuul.filter.root` system property to `src/main/fil
 
 [zuul-simple-webapp/src/main/groovy/filters](https://github.com/Netflix/zuul/tree/1.x/zuul-simple-webapp/src/main/groovy/filters) is a standard layout for Zuul Filters, containing __pre__, __route__, and __post__ directories for each primary Filter type, respectively.
 
-### [web.xml](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declarations
+### [web.xml](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/webapp/WEB-INF/web.xml) declarations
 
 web.xml configures a few things:
 
@@ -77,7 +77,7 @@ web.xml configures a few things:
 
 ### [StartServer][] initialization
 
-`StartServer` first sets the `FilterLoader`'s compiler as a [GroovyCompiler](http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/groovy/GroovyCompiler.java) instance.
+`StartServer` first sets the `FilterLoader`'s compiler as a [GroovyCompiler](http://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/java/com/netflix/zuul/groovy/GroovyCompiler.java) instance.
 
 ```java
 FilterLoader.getInstance().setCompiler(new GroovyCompiler());
@@ -149,7 +149,7 @@ Object run() {
 }
 ```
 
-### 3. [DebugRequest](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
+### 3. [DebugRequest](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ (since [Debug.debugRequest()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/Debug.html#debugRequest(\)) was set to true by [DebugFilter][]:
 
@@ -172,7 +172,7 @@ Object run() {
 }
 ```
 
-### 4. [javaPreFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L68) executes with type "pre" and filterOrder 50000
+### 4. [javaPreFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L68) executes with type "pre" and filterOrder 50000
 
 This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
 
@@ -187,7 +187,7 @@ boolean shouldFilter() {
 }
 ```
 
-###  6. [SendResponse](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
+###  6. [SendResponse](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
 
 `shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRequest][].
 
@@ -208,7 +208,7 @@ Object run() {
 }
 ```
 
-###  7. [Stats](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/filters/post/Stats.groovy) executes with type "post" and filterOrder 2000
+###  7. [Stats](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/post/Stats.groovy) executes with type "post" and filterOrder 2000
 
 `shouldFilter` is hardcoded to __true__ as we always want to log the stats if they exist.
 
@@ -221,6 +221,6 @@ Object run() {
 }
 ```
 
-### 8. [javaPostFilter](http://github.com/Netflix/zuul/blob/master/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L92) executes with type "post" and filterOrder 50000
+### 8. [javaPostFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L92) executes with type "post" and filterOrder 50000
 
 This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
