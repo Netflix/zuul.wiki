@@ -149,7 +149,7 @@ Object run() {
 }
 ```
 
-### 3. [DebugRequest](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/preProcess/DebugRequestFilter.groovy) executes with type "pre" and filterOrder 10000
+### 3. [DebugRequest](https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/pre/DebugRequest.groovy) executes with type "pre" and filterOrder 10000
 
 `shouldFilter()` evaluates to __true__ (since [Debug.debugRequest()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/Debug.html#debugRequest(\)) was set to true by [DebugFilter][]:
 
@@ -177,7 +177,7 @@ Object run() {
 This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
 
 
-### 5. [SimpleHostRequest][] executes with type "routing" and filterOrder 100
+### 5. [SimpleHostRequest](https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/route/SimpleHostRequest.groovy) executes with type "routing" and filterOrder 100
 
 `shouldFilter` evaluates to __true__ since the `routeHost` was set by [PreDecorationFilter][] and `sendZuulResponse` defaults to __true__:
 
@@ -189,7 +189,7 @@ boolean shouldFilter() {
 
 ###  6. [SendResponse](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/filters/postProcess/SendResponseFilter.groovy) executes with type "post" and filterOrder 1000
 
-`shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRequest][].
+`shouldFilter` evaluates to __true__ since `zuulResponseHeaders`, `responseDataStream` and `responseBody` were set by [SimpleHostRequest](https://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/groovy/filters/route/SimpleHostRequest.groovy).
 
 ```java
 boolean shouldFilter() {
