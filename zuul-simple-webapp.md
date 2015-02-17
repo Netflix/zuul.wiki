@@ -135,7 +135,7 @@ boolean shouldFilter() {
 }
 ```
 
-`run()` sets the origin host (via [RequestContext.html.setRouteHost()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#setRouteHost(java.net.URL\))) and adds a Cache-Control header to pass along (via [RequestContext.html.addZuulRequestHeader()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#addZuulRequestHeader(java.lang.String,%20java.lang.String\)))
+`run()` sets the origin host (via [RequestContext.setRouteHost()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#setRouteHost(java.net.URL\))) and adds a Cache-Control header to pass along (via [RequestContext.addZuulRequestHeader()](http://netflix.github.io/zuul/javadoc/zuul-core/com/netflix/zuul/context/RequestContext.html#addZuulRequestHeader(java.lang.String,%20java.lang.String\)))
 
 ```java
 Object run() {
