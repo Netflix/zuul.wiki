@@ -172,7 +172,7 @@ Object run() {
 }
 ```
 
-### 4. [javaPreFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java#L68) executes with type "pre" and filterOrder 50000
+### 4. [javaPreFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-simple-webapp/src/main/java/com/netflix/zuul/StartServer.java) executes with type "pre" and filterOrder 50000
 
 This filter doesn't do anything of value - it serves as an example of a pure Java filter that can even be registered as an anonymous inner class.
 
