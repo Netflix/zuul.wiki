@@ -8,7 +8,7 @@ cd into the `zuul-netflix-webapp` directory.
 
 Your overrides will go in `src/main/resources/zuul-local.properties`
 
-Here's a quick description of what you'll wnat to override:
+Here's a quick description of what you'll what to override:
 ```properties
 # Paths to directories containing your "pre", "routing", and "post" directories, respectively
 zuul.filter.pre.path=
