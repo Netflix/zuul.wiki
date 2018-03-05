@@ -41,8 +41,8 @@ Filters have no direct way of accessing each other.  They can share state using 
 
 ### StaticResponseFilter
 
-[StaticResponseFilter](http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/groovy/com/netflix/zuul/filters/StaticResponseFilter.groovy) allows the generation of responses from Zuul itself, instead of forwarding the request to an origin.
+[StaticResponseFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/groovy/com/netflix/zuul/filters/StaticResponseFilter.groovy) allows the generation of responses from Zuul itself, instead of forwarding the request to an origin.
 
 ### SurgicalDebugFilter
 
-[SurgicalDebugFilter](http://github.com/Netflix/zuul/blob/master/zuul-core/src/main/groovy/com/netflix/zuul/filters/SurgicalDebugFilter.groovy) allows specific requests to be routed to a separate debug cluster or host.
+[SurgicalDebugFilter](http://github.com/Netflix/zuul/blob/1.x/zuul-core/src/main/groovy/com/netflix/zuul/filters/SurgicalDebugFilter.groovy) allows specific requests to be routed to a separate debug cluster or host.
