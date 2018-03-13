@@ -2,10 +2,11 @@
 
 * Zuul 2.x
   * [[Getting Started 2.0]]
-  * Server Configuration
-  * Filters
-  * Core Features
-  * Coming Soon
+  * [[How It Works 2.0]]
+  * [[Server Configuration]]
+  * [[Filters]]
+  * [[Core Features]]
+  * [[Coming Soon]]
 
 * Zuul 1.x
   * [[Getting Started]]
