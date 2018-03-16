@@ -2,7 +2,7 @@
 
 At a high level view, Zuul 2.0 is a Netty server that runs pre-filters (inbound filters), then proxies the request using a Netty client and then returns the response after running post-filters (outbound filters).
 
-![](https://lh5.googleusercontent.com/98tYEOjVK8JjzR8pnULkGuIHiXZQjIWFVHEXo-XR3p5HE_Mzn00fAf6YgNnU3QwMHTKlfAZ1OMQPoFf4gAU1=w1720-h1299-rw)
+![](https://i.imgur.com/ZgFrKWA.png)
 
 ## Filters
 
