@@ -20,6 +20,18 @@ Endpoint filters are responsible for handling the request based on the execution
 
 ## Outgoing
 
+Outgoing filters handle actions after receiving a response from the backend. Typically they're used more for shaping the response and adding metrics than any heavy lifting. For example: storing statistics, adding/stripping standard headers, sending events to real-time streams, gziping responses.
+
 ## Async
 
+Filters can be executed either synchronously or asynchronously. If your filter isn't doing a lot of work and is not blocking or going off-box, you can safely use a sync filter by extending `HttpInboundSyncFilter` or `HttpOutboundSyncFilter`.
+
+However, in some cases you need to get some data from another service or a cache, or perhaps do some heavy computations. In these cases, you should not block the Netty threads and should use an async filter that returns an `Observable` wrapper for a response. For these filters you would extend the `HttpInboundFilter` or `HttpOutboundFilter`. 
+
+Example of a sync filter: https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/Debug.groovy
+
+Example of an async filter: https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy
+
 ## Useful Filters
+
+Zuul comes with some useful filters built and examples of other in the (sample app)[https://github.com/Netflix/zuul/tree/2.1/zuul-sample].
