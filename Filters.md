@@ -28,10 +28,20 @@ Filters can be executed either synchronously or asynchronously. If your filter i
 
 However, in some cases you need to get some data from another service or a cache, or perhaps do some heavy computations. In these cases, you should not block the Netty threads and should use an async filter that returns an `Observable` wrapper for a response. For these filters you would extend the `HttpInboundFilter` or `HttpOutboundFilter`. 
 
-Example of a sync filter: https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/Debug.groovy
+Example of a sync filter: [Routes](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/Routes.groovy)
 
-Example of an async filter: https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy
+Example of an async filter: [SampleServiceFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy)
 
 ## Useful Filters
 
-Zuul comes with some useful filters built and examples of other in the (sample app)[https://github.com/Netflix/zuul/tree/2.1/zuul-sample].
+Zuul comes with some useful filters built and examples of other in the [sample app](https://github.com/Netflix/zuul/tree/2.1/zuul-sample).
+
+### Sample Filters
+* [DebugRequest](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/DebugRequest.groovy) - look for a query param to add extra debug logging for a request
+* [Healthcheck](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/endpoint/Healthcheck.groovy) - simple static endpoint filter that returns 200, if everything is bootstrapped correctly
+* [ZuulResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/outbound/ZuulResponseFilter.groovy) - add informational headers to provide extra details on routing, request execution, status and error cause
+
+### Core Filters
+* [GZipResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) - can be enabled to gzip outbound responses
+* [SurgicalDebugFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/SurgicalDebugFilter.java) - can be enabled to route specific requests to different hosts for debugging
+
