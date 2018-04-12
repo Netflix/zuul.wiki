@@ -32,6 +32,14 @@ Notice in this configuration the server list class name is `ConfigurationBasedSe
 
 ## Load Balancing
 
+By default Zuul load balances using the [ZoneAwareLoadBalancer](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/ZoneAwareLoadBalancer.java) from Ribbon. The algorithm is a round robin of the instances available in discovery, with availability zone success tracking for resiliency. The load balancer will keep stats for each zone and will drop a zone if the failure rates are above a configurable threshold. 
+
+If you want to use your own custom load balancer you can set the `NFLoadBalancerClassName` property for that Ribbon client namespace or override the `getLoadBalancerClass()` method in the [DefaultClientChannelManager](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/connectionpool/DefaultClientChannelManager.java). Note that your class should extend [DynamicServerListLoadBalancer](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/DynamicServerListLoadBalancer.java).
+
+Ribbon also allows you to configure the load balancing rule. For example, you can swap the `RoundRobinRule` for the `WeightedResponseTimeRule`, `AvailabilityFilteringRule`, or your own rule.
+
+You can find more details [here](https://github.com/Netflix/ribbon/wiki/Working-with-load-balancers).
+
 ## Connection Pooling
 
 ## Retries
