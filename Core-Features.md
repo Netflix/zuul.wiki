@@ -52,4 +52,4 @@ You can find more details [here](https://github.com/Netflix/ribbon/wiki/Working-
 
 ## Proxy Protocol
 
-## GZip Filter
+## GZip
