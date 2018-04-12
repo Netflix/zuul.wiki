@@ -42,6 +42,39 @@ You can find more details [here](https://github.com/Netflix/ribbon/wiki/Working-
 
 ## Connection Pooling
 
+Zuul does **not** use Ribbon for making outgoing connections and instead uses its own connection pool, using a Netty client. Zuul creates a connection pool per host, per event loop. It does this in order to reduce context switching between threads and to ensure sanity for both the inbound event loops and outbound event loops. The result is that the entire request is run on the same thread, regardless of which event loop is running it.
+
+One of the side-effects of this strategy is that the minumum amount of connections made to each back-end server can be quite high if you have a lot of Zuul instances running, with a lot of event loops in each. This is important to keep in mind when configuring the connection pool.
+
+Some useful settings, and their default values, for tweaking the connection pool are:
+
+#### Ribbon Client Config Properties
+```properties
+<originName>.ribbon.ConnectionTimeout                // default: 500 (ms)
+<originName>.ribbon.MaxConnectionsPerHost            // default: 50
+<originName>.ribbon.ConnIdleEvictTimeMilliSeconds    // default: 60000 (ms)
+<originName>.ribbon.ReceiveBufferSize                // default: 32 * 1024
+<originName>.ribbon.SendBufferSize                   // default: 32 * 1024
+<originName>.ribbon.UseIPAddrForServer               // default: true
+```
+
+#### Zuul Properties
+```properties
+# Max amount of requests any given connection will have before forcing a close
+<originName>.netty.client.maxRequestsPerConnection    // default: 1000
+
+# Max amount of connection per server, per event loop
+<originName>.netty.client.perServerWaterline          // default: 4
+
+# Netty configuration connection
+<originName>.netty.client.TcpKeepAlive                // default: false
+<originName>.netty.client.TcpNoDelay                  // default: false
+<originName>.netty.client.WriteBufferHighWaterMark    // default: 32 * 1024
+<originName>.netty.client.WriteBufferLowWaterMark     // default: 8 * 1024
+<originName>.netty.client.AutoRead                    // default: false
+```
+The connection pool also outputs a lot of metrics, so take a look at the [Spectator](https://github.com/Netflix/spectator) registry if you want to collect them.
+
 ## Retries
 
 ## Request Passport
