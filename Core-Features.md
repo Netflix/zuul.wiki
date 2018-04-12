@@ -77,6 +77,30 @@ The connection pool also outputs a lot of metrics, so take a look at the [Specta
 
 ## Retries
 
+One of the key features Netflix uses for resiliency is retries. In Zuul, we take retries seriously and make extensive use of them. We use the following logic to determine when to retry a request:
+
+### Retry on errors
+  * If error is read timeout, reset connection or connect error
+
+### Retry on status codes
+  * If the status code is 503
+  * If the status code is a configurable idempotent status (see below) and method is one of: `GET`, `HEAD` or `OPTIONS`
+
+We **don't** retry if we are in a transient state, more specifically:
+
+* If we have started to send the response back to the client
+* If we have lost any body chunks (partially buffered or truncated bodies)
+
+Associated properties:
+
+```properties
+# Sets a retry limit for both error and status code retries
+<originName>.ribbon.MaxAutoRetriesNextServer            // default: 0
+
+# This is a comma-delimited list of status codes
+zuul.retry.allowed.statuses.idempotent                  // default: 500
+```
+
 ## Request Passport
 
 ## HTTP/2
