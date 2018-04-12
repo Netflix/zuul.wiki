@@ -6,6 +6,15 @@
   * [[Server Configuration]]
   * [[Filters]]
   * [[Core Features]]
+    * [[Service Discovery|Core Features#service-discovery]]
+    * [[Load Balancing|Core Features#load-balancing]]
+    * [[Connection Pooling|Core Features#connection-pooling]]
+    * [[Retries|Core Features#retries]]
+    * [[Request Passport|Core Features#request-passport]]
+    * [[HTTP/2|Core Features#http2]]
+    * [[Mutual TLS|Core Features#mutual-tls]]
+    * [[Proxy Protocol|Core Features#proxy-protocol]]
+    * [[GZip|Core Features#gzip]]
   * [[Coming Soon]]
 
 * Zuul 1.x
