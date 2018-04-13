@@ -12,6 +12,6 @@ The filters are where the core of the business logic happens for Zuul. They have
 * **Endpoint Filters** can be used to return static responses, otherwise the built-in `ProxyEndpoint` filter will route the request to the origin.
 * **Outbound Filters** execute after getting the response from the origin and can be used for metrics, decorating the response to the user or adding custom headers.
 
-There are also two types of filters: sync and async. Since we're running on an event loop, it's **CRITICAL** to never block in a filter. If you're going to block, do so in an async filter -- otherwise you can use sync filters.
+There are also two types of filters: sync and async. Since we're running on an event loop, it's **CRITICAL** to never block in a filter. If you're going to block, do so in an async filter, on a separate threadpool -- otherwise you can use sync filters.
 
 For more information check out the [[Filters]] page.
