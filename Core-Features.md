@@ -229,8 +229,39 @@ CurrentPassport passport = CurrentPassport.fromSessionContext(context);
 
 ## HTTP/2
 
+Zuul can run in HTTP/2 mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L109). In this mode, it requires an SSL cert and if you're going to run Zuul behind an ELB you'll have to use the TCP listener.
+
+Relevant HTTP/2 properties:
+```properties
+server.http2.max.concurrent.streams            // default: 100
+server.http2.initialwindowsize                 // default: 5242880
+server.http2.maxheadertablesize                // default: 65536
+server.http2.maxheaderlistsize                 // default: 32768
+```
+
 ## Mutual TLS
 
+Zuul can run in Mutual TLS mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L133). In this mode, you'll have to have both an SSL cert and trust store for incoming certs. As with HTTP/2, you'll have to run this behind the TCP listener of the ELB.
+
 ## Proxy Protocol
+
+Proxy protocol is an important feature when using a TCP listener and can be enabled in Zuul using the follow server config properties:
+
+```java
+// strip XFF headers since we can no longer trust them
+channelConfig.set(CommonChannelConfigKeys.allowProxyHeadersWhen, StripUntrustedProxyHeadersHandler.AllowWhen.NEVER);
+
+// prefer proxy protocol when available
+channelConfig.set(CommonChannelConfigKeys.preferProxyProtocolForClientIp, true);
+
+// enable proxy protocol
+channelConfig.set(CommonChannelConfigKeys.withProxyProtocol, true);
+```
+
+The client IP will be set correctly on the `HttpRequestMessage` in the filters, and can also be retrieved directly from the channel:
+
+```java
+String clientIp = channel.attr(SourceAddressChannelHandler.ATTR_SOURCE_ADDRESS).get();
+```
 
 ## GZip
