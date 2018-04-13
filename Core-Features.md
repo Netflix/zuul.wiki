@@ -216,7 +216,7 @@ CurrentPassport {start_ms=1523578533258,
 +5062221=NOW]}
 ```
 
-You can log the passport, add it to a header or ship it off to a persistent store for later debugging. To get it out of the request you can either use the channel or the request context. For example:
+You can log the passport, add it to a header or ship it off to a persistent store for later debugging. To get it out of the request you can either use the channel or the session context. For example:
 
 ```java
 // from channel
@@ -225,6 +225,29 @@ CurrentPassport passport = CurrentPassport.fromChannel(channel);
 ```java
 // from context
 CurrentPassport passport = CurrentPassport.fromSessionContext(context);
+```
+## Request Attempts
+
+Another very useful debugging feature is tracking the request attempts that Zuul makes. We typically add this as an internal-only header on every response, and it makes tracing and debugging requests much simpler for us and our internal partners.
+
+### Example of successful request
+
+```json
+[{"status":200,"duration":192,"attempt":1,"region":"us-east-1","asg":"simulator-v154","instanceId":"i-061db2c67b2b3820c","vip":"simulator.netflix.net:7001"}]
+```
+
+### Example of failed request
+
+```json
+[{"status":503,"duration":142,"attempt":1,"error":"ORIGIN_SERVICE_UNAVAILABLE","exceptionType":"OutboundException","region":"us-east-1","asg":"simulator-v154","instanceId":"i-061db2c67b2b3820c","vip":"simulator.netflix.net:7001"},
+{"status":503,"duration":147,"attempt":2,"error":"ORIGIN_SERVICE_UNAVAILABLE","exceptionType":"OutboundException","region":"us-east-1","asg":"simulator-v154","instanceId":"i-061db2c67b2b3820c","vip":"simulator.netflix.net:7001"}]
+```
+
+You can get the request attempts from the session context on an **outbound** filter. For example:
+
+```java
+// from context
+RequestAttempts attempts = RequestAttempts.getFromSessionContext(context);
 ```
 
 ## HTTP/2
