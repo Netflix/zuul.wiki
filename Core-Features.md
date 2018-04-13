@@ -268,4 +268,4 @@ String clientIp = channel.attr(SourceAddressChannelHandler.ATTR_SOURCE_ADDRESS).
 
 Zuul comes with an outbound [GZipResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) that will gzip outgoing responses. 
 
-It makes the decision based on content type, body size and whether the request `Accept` header contains gzip.
+It makes the decision based on content type, body size and whether the request `Accept-Encoding` header contains `gzip`.
