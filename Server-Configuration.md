@@ -24,6 +24,6 @@ ELBs don't support HTTP/2 so if you're going to use HTTP/2, you'll likely be usi
 
 If you terminate HTTP/2 using an ALB, you can use the HTTP configuration above.
 
-### MUTUAL TLS
+### Mutual TLS
 
 ELBs also don't support mutual TLS, so again, you'll have to use an ELB TCP listener and terminate TLS on Zuul. In this mode, you will require both a TLS cert and a trust store for incoming client certs. You likely also want to enable proxy protocol in lieu of XFF headers.
