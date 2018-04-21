@@ -85,7 +85,7 @@ SUCCESS|Successful request
 SUCCESS_NOT_FOUND|Succesfully proxied but status was 404
 SUCCESS_LOCAL_NOTSET|Successful request but no StatusCategory was set
 SUCCESS_LOCAL_NO_ROUTE|Technically successful, but no routing found for the request
-FAILURE_LOCAL|Generic local failure
+FAILURE_LOCAL|Local Zuul failure (e.g. exception thrown)
 FAILURE_LOCAL_THROTTLED_ORIGIN_SERVER_MAXCONN|Request throttled due to max connection limit reached to origin server
 FAILURE_LOCAL_THROTTLED_ORIGIN_CONCURRENCY|Request throttled due to origin concurrency limit
 FAILURE_LOCAL_IDLE_TIMEOUT|Request failed due to idle connection timeout
