@@ -9,6 +9,7 @@
     * [[Service Discovery|Core Features#service-discovery]]
     * [[Load Balancing|Core Features#load-balancing]]
     * [[Connection Pooling|Core Features#connection-pooling]]
+    * [[Status Categories|Core Features#status-categories]]
     * [[Retries|Core Features#retries]]
     * [[Request Passport|Core Features#request-passport]]
     * [[Request Attempts|Core Features#request-attempts]]
