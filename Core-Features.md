@@ -75,6 +75,41 @@ Some useful settings, and their default values, for tweaking the connection pool
 ```
 The connection pool also outputs a lot of metrics, so take a look at the [Spectator](https://github.com/Netflix/spectator) registry if you want to collect them.
 
+## Status Categories
+
+Although HTTP statuses are universal they don't provide a lot granularity. In order to have more specific failure modes, we've created an enumeration of possible failures.
+
+StatusCategory|Definition
+---|---
+SUCCESS|Successful request
+SUCCESS_NOT_FOUND|Succesfully proxied but status was 404
+SUCCESS_LOCAL_NOTSET|Successful request but no StatusCategory was set
+SUCCESS_LOCAL_NO_ROUTE|Technically successful, but no routing found for the request
+FAILURE_LOCAL|Generic local failure
+FAILURE_LOCAL_THROTTLED_ORIGIN_SERVER_MAXCONN|Request throttled due to max connection limit reached to origin server
+FAILURE_LOCAL_THROTTLED_ORIGIN_CONCURRENCY|Request throttled due to origin concurrency limit
+FAILURE_LOCAL_IDLE_TIMEOUT|Request failed due to idle connection timeout
+FAILURE_CLIENT_CANCELLED|Request failed because client cancelled
+FAILURE_CLIENT_PIPELINE_REJECT|Request failed because client attempted to send pipelined HTTP request
+FAILURE_CLIENT_TIMEOUT|Request failed due to read timeout from the client (e.g. truncated POST body)
+FAILURE_ORIGIN|The origin returned a failure (i.e. 500 status)
+FAILURE_ORIGIN_READ_TIMEOUT|The request to the origin timed out
+FAILURE_ORIGIN_CONNECTIVITY|Could not connect to origin
+FAILURE_ORIGIN_THROTTLED|Origin throttled the request (i.e. 503 status)
+FAILURE_ORIGIN_NO_SERVERS|Could not find any servers to connect to for the origin
+FAILURE_ORIGIN_RESET_CONNECTION|Origin reset the connection before the request could complete
+
+You can get or set the status using the `StatusCategoryUtils` class. For example:
+
+```java
+// set
+StatusCategoryUtils.setStatusCategory(request.getContext(), ZuulStatusCategory.SUCCESS)
+```
+```java
+// get
+StatusCategoryUtils.getStatusCategory(response)
+```
+
 ## Retries
 
 One of the key features Netflix uses for resiliency is retries. In Zuul, we take retries seriously and make extensive use of them. We use the following logic to determine when to retry a request:
