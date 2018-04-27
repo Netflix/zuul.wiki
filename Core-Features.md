@@ -77,7 +77,7 @@ The connection pool also outputs a lot of metrics, so take a look at the [Specta
 
 ## Status Categories
 
-Although HTTP statuses are universal they don't provide a lot granularity. In order to have more specific failure modes, we've created an enumeration of possible failures.
+Although HTTP statuses are universal they don't provide a lot of granularity. In order to have more specific failure modes, we've created an enumeration of possible failures.
 
 StatusCategory|Definition
 ---|---
