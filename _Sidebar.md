@@ -13,6 +13,7 @@
     * [[Retries|Core Features#retries]]
     * [[Request Passport|Core Features#request-passport]]
     * [[Request Attempts|Core Features#request-attempts]]
+    * [[Origin Concurrency Protection|Core Features#origin-concurrency-protection]]
     * [[HTTP/2|Core Features#http2]]
     * [[Mutual TLS|Core Features#mutual-tls]]
     * [[Proxy Protocol|Core Features#proxy-protocol]]
