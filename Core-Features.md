@@ -285,6 +285,27 @@ You can get the request attempts from the session context on an **outbound** fil
 RequestAttempts attempts = RequestAttempts.getFromSessionContext(context);
 ```
 
+## Origin Concurrency Protection
+
+Sometimes origins can get into trouble, particularly when the volume of requests exceeds their capacity. Given that we're a proxy, a bad origin could potentially affect other origins by saturating our connections and memory. In order to protect origins and Zuul, we have concurrency limits in place to help smooth our service interruptions.
+
+There are two ways we manage origin concurrency:
+
+### Overall Origin Concurrency
+
+```java
+zuul.origin.<originName>.concurrency.max.requests        // default: 200
+zuul.origin.<originName>.concurrency.protect.enabled     // default: true
+```
+
+### Per Server Concurrency
+
+```java
+<originName>.ribbon.MaxConnectionsPerHost                // default: 50
+```
+
+If an origin exceeds overall concurrency or per-host concurrency, Zuul will return a 503 to the client.
+
 ## HTTP/2
 
 Zuul can run in HTTP/2 mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L109). In this mode, it requires an SSL cert and if you're going to run Zuul behind an ELB you'll have to use the TCP listener.
