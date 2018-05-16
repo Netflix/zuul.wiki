@@ -2,19 +2,21 @@
 
 Binaries and dependency information for Maven, Ivy, Gradle and others can be found at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.zuul).
 
+[ ![Download](https://api.bintray.com/packages/netflixoss/maven/zuul/images/download.svg) ](https://bintray.com/netflixoss/maven/zuul/_latestVersion)
+
 Example for Maven:
 
 ```xml
 <dependency>
     <groupId>com.netflix.zuul</groupId>
     <artifactId>zuul-core</artifactId>
-    <version>2.1.1</version>
+    <version>2.1.2</version>
 </dependency>
 ```
 and for Gradle:
 
 ```
-compile "com.netflix.zuul:zuul-core:2.1.1"
+compile "com.netflix.zuul:zuul-core:2.1.2"
 ```
 
 ## Building
