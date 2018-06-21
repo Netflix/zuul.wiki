@@ -18,6 +18,7 @@
     * [[Mutual TLS|Core Features#mutual-tls]]
     * [[Proxy Protocol|Core Features#proxy-protocol]]
     * [[GZip|Core Features#gzip]]
+  * [[Push Messaging]]
   * [[Coming Soon]]
 
 * Zuul 1.x
