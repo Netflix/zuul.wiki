@@ -1,28 +1,28 @@
 Push Messaging
 ===============
 
-Zulu 2.0 supports push messaging - i.e. sending messages from server to client. It supports two protocols - WebSockets and Server Sent Events (SSE) for sending push messages.
+Zulu 2.0 supports push messaging - i.e. sending messages from server to client. It supports two protocols, WebSockets and Server Sent Events (SSE) for sending push messages.
 
 Our [`sample app`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java) demonstrates set up of both WebSockets as well as SSE to enable push messaging for Zuul. 
 
 Authentication
 ---------------
-Zuul Push server must authenticate each incoming push connection. You can plugin you own custom authentication in to Zuul Push server. You can do so by extending the abstract [`PushAuthHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushAuthHandler.java) class and implementing its `doAuth()` method. Please refer to [`SamplePushAuthHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SamplePushAuthHandler.java) as an example of how to do this
+Zuul Push server must authenticate each incoming push connection. You can plugin your own custom authentication into Zuul Push server. You can do so by extending the abstract [`PushAuthHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushAuthHandler.java) class and implementing its `doAuth()` method. Please refer to [`SamplePushAuthHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SamplePushAuthHandler.java) as an example of how to do this.
 
 Client Registration and Lookup
 -------------------------------
-After successful authentication Zuul Push registers each authenticated connection against the client or user identity so that it can be looked up later to send push message to that particular client or user. You can decide what goes into this identity by implementing [`PushUserAuth`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushUserAuth.java) interface and returning an instance of it from `doAuth()` after successful authentication. Please refer to [`SamplePushUserAuth`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SamplePushUserAuth.java) as an example.
+After successful authentication, Zuul Push registers each authenticated connection against the client or user identity so that it can be looked up later to send push message to that particular client or user. You can decide what goes into this identity by implementing [`PushUserAuth`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushUserAuth.java) interface and returning an instance of it from `doAuth()` after successful authentication. Please refer to [`SamplePushUserAuth`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SamplePushUserAuth.java) as an example.
 
-Each Zuul Push server maintains a local, in-memory registry of all the clients connected to it using [`PushConnectionRegistry`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushConnectionRegistry.java) . For a single node push cluster this in-memory local registry is sufficient. In case of a multi-node  push cluster, a second level, off-the box global datastore is needed to extend push registry beyond the single machine. In such case lookup for a particular client follows a two step process. First, you lookup the push server to which the specified client is connected in the off-the-box, global push registry. That lookup returns the push server which can then look up the actual client connection within it's local, in-memory push registry.
+Each Zuul Push server maintains a local, in-memory registry of all the clients connected to it using [`PushConnectionRegistry`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushConnectionRegistry.java) . For a single node push cluster this in-memory local registry is sufficient. In case of a multi-node  push cluster, a second level, off-the box global datastore is needed to extend push registry beyond the single machine. In such case lookup for a particular client follows a two step process. First, you lookup the push server to which the specified client is connected in the off-the-box, global push registry. That lookup returns the push server which can then look up the actual client connection within its local, in-memory push registry.
 
-You can integrate off-the-box, global push registry with Zuul Push by extending [`PushRegistrationHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushRegistrationHandler.java) and overriding its `registerClient()` method. Zuul push allows you to plugin any datastore of your choice as the global push registry but for the best results the chose datastore should support following features
+You can integrate off-the-box, global push registry with Zuul Push by extending [`PushRegistrationHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/server/push/PushRegistrationHandler.java) and overriding its `registerClient()` method. Zuul push allows you to plugin any datastore of your choice as the global push registry but for the best results the chosen datastore should support following features
 
 * Low read latency
 * TTL or automatic record expiry of some sort.
 * Sharding
 * Replication
 
-Having these features means your push cluster can horizontally scale to millions of push connections, if needed. Redis, Cassandra, Amazon DynamoDB are just few of the many possible good choices for the global push registry datastore.
+Having these features means your push cluster can horizontally scale to millions of push connections, if needed. Redis, Cassandra, Amazon DynamoDB are just few of many possible good choices for the global push registry datastore.
 
 Please take a look at classes [`SampleWebSocketPushRegistrationHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SampleWebSocketPushRegistrationHandler.java) and [`SampleSSEPushRegistrationHandler`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/push/SampleSSEPushRegistrationHandler.java) to see how to integrate WebSocket and SSE connections with the push registry respectively.
 
@@ -47,4 +47,4 @@ Configuration options
 | `zuul.push.reconnect.dither.seconds`| Randomization window for each client's max connection lifetime. Helps in spreading subsequent client reconnects across time | 180 seconds |
 | `zuul.push.client.close.grace.period`| Number of seconds the server will wait for the client to close the connection before it closes it forcefully from its side | 4 seconds |
 
-If you use [Netflix OSS Archaius](https://github.com/Netflix/archaius) module you can change  all the above configuration options at runtime and they will take effect without having to restart the server.
+If you use [Netflix OSS Archaius](https://github.com/Netflix/archaius) module, you can change all of the above configuration options at runtime and they will take effect without having to restart the server.
