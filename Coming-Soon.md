@@ -1,7 +1,3 @@
-## Websocket/SSE
-
-This feature will allow for async event-based communication over websocket/SSE. This will be outside of a request/response scope and will act as a side-channel.
-
 ## Throttling Filter
 
 This filter will rate-limit requests using token buckets.
