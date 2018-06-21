@@ -1,6 +1,3 @@
-Push Messaging
-===============
-
 Zulu 2.0 supports push messaging - i.e. sending messages from server to client. It supports two protocols, WebSockets and Server Sent Events (SSE) for sending push messages.
 
 Our [`sample app`](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java) demonstrates set up of both WebSockets as well as SSE to enable push messaging for Zuul. 
