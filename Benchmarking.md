@@ -1,4 +1,4 @@
-Zuul is a proxy and therefore benchmarks -- especially RPS-based ones -- could vary widely. You should run your own benchmarks with your own services. To that end we have a custom properties file for running benchmarks. You can also start the sample in benchmark mode with the following command:
+Zuul is a proxy and therefore benchmarks -- especially RPS-based ones -- could vary widely. You should run your own benchmarks with your own services. To that end we have a [custom properties file](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/resources/application-benchmark.properties) for running benchmarks. You can also start the sample in benchmark mode with the following command:
 
 ```./gradlew run -Pbench```
 
