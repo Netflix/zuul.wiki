@@ -19,6 +19,7 @@
     * [[Proxy Protocol|Core Features#proxy-protocol]]
     * [[GZip|Core Features#gzip]]
   * [[Push Messaging]]
+  * [[Benchmarking]]
   * [[Coming Soon]]
 
 * Zuul 1.x
