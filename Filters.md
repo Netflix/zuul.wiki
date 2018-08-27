@@ -1,4 +1,4 @@
-Filters are are the core of Zuul's functionality. They are responsible for the business logic of the application and can perform a variety of tasks.
+Filters are the core of Zuul's functionality. They are responsible for the business logic of the application and can perform a variety of tasks.
 
 * __Type__: most often defines the stage during the routing flow when the Filter will be applied (although it can be any custom string)
 * __Async__: define if the filter is sync or async, generally meaning do you need to make an external call or just doing work on-box
