@@ -32,6 +32,17 @@ Example of a sync filter: [Routes](https://github.com/Netflix/zuul/blob/2.1/zuul
 
 Example of an async filter: [SampleServiceFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy)
 
+## Extracting Body Content
+
+By default Zuul doesn't buffer body content, meaning it streams the received headers to the origin before the body has been received. This streaming behavior is very efficient and desirable, as long as your filter logic depends on header data. However, if you want to extract the request or response body in your inbound or outbound filter, you will need to explicitly tell Zuul to buffer the body. You can do this by overriding the `needsBodyBuffered()` method in your filter:
+
+```java
+    @Override
+    boolean needsBodyBuffered(HttpResponseMessage input) {
+        return true
+    }
+``` 
+
 ## Useful Filters
 
 Zuul comes with some useful filters built and examples of other in the [sample app](https://github.com/Netflix/zuul/tree/2.1/zuul-sample).
