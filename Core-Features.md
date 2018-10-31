@@ -50,7 +50,8 @@ Some useful settings, and their default values, for tweaking the connection pool
 
 #### Ribbon Client Config Properties
 ```properties
-<originName>.ribbon.ConnectionTimeout                // default: 500 (ms)
+<originName>.ribbon.ConnectTimeout                   // default: 500 (ms)
+<originName>.ribbon.ReadTimeout                      // default: 90000 (ms)
 <originName>.ribbon.MaxConnectionsPerHost            // default: 50
 <originName>.ribbon.ConnIdleEvictTimeMilliSeconds    // default: 60000 (ms)
 <originName>.ribbon.ReceiveBufferSize                // default: 32 * 1024
