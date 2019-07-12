@@ -2,7 +2,7 @@
 
 Binaries and dependency information for Maven, Ivy, Gradle and others can be found at [http://search.maven.org](http://search.maven.org/#search%7Cga%7C1%7Ccom.netflix.zuul).
 
-[ ![Download](https://api.bintray.com/packages/netflixoss/maven/zuul/images/download.svg) ](https://bintray.com/netflixoss/maven/zuul/_latestVersion)
+**Latest version:** [ ![Download](https://api.bintray.com/packages/netflixoss/maven/zuul/images/download.svg) ](https://bintray.com/netflixoss/maven/zuul/_latestVersion)
 
 Example for Maven:
 
