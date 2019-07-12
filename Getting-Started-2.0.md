@@ -10,13 +10,13 @@ Example for Maven:
 <dependency>
     <groupId>com.netflix.zuul</groupId>
     <artifactId>zuul-core</artifactId>
-    <version>2.1.2</version>
+    <version>2.1.4</version>
 </dependency>
 ```
 and for Gradle:
 
 ```
-compile "com.netflix.zuul:zuul-core:2.1.2"
+compile "com.netflix.zuul:zuul-core:2.1.4"
 ```
 
 ## Building
