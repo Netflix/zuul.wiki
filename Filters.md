@@ -45,14 +45,14 @@ By default Zuul doesn't buffer body content, meaning it streams the received hea
 
 ## Useful Filters
 
-Zuul comes with some useful filters built and examples of other in the [sample app](https://github.com/Netflix/zuul/tree/2.1/zuul-sample).
+Zuul comes with some useful filters built and examples of other in the [sample app](https://github.com/Netflix/zuul/tree/master/zuul-sample).
 
 ### Sample Filters
-* [DebugRequest](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/DebugRequest.groovy) - look for a query param to add extra debug logging for a request
-* [Healthcheck](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/endpoint/Healthcheck.groovy) - simple static endpoint filter that returns 200, if everything is bootstrapped correctly
-* [ZuulResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/outbound/ZuulResponseFilter.groovy) - add informational headers to provide extra details on routing, request execution, status and error cause
+* [DebugRequest](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/DebugRequest.groovy) - look for a query param to add extra debug logging for a request
+* [Healthcheck](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/endpoint/Healthcheck.groovy) - simple static endpoint filter that returns 200, if everything is bootstrapped correctly
+* [ZuulResponseFilter](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/outbound/ZuulResponseFilter.groovy) - add informational headers to provide extra details on routing, request execution, status and error cause
 
 ### Core Filters
-* [GZipResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) - can be enabled to gzip outbound responses
-* [SurgicalDebugFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/SurgicalDebugFilter.java) - can be enabled to route specific requests to different hosts for debugging
+* [GZipResponseFilter](https://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) - can be enabled to gzip outbound responses
+* [SurgicalDebugFilter](https://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/filters/common/SurgicalDebugFilter.java) - can be enabled to route specific requests to different hosts for debugging
 
