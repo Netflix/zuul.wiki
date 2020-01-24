@@ -34,7 +34,7 @@ Notice in this configuration the server list class name is `ConfigurationBasedSe
 
 By default Zuul load balances using the [ZoneAwareLoadBalancer](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/ZoneAwareLoadBalancer.java) from Ribbon. The algorithm is a round robin of the instances available in discovery, with availability zone success tracking for resiliency. The load balancer will keep stats for each zone and will drop a zone if the failure rates are above a configurable threshold. 
 
-If you want to use your own custom load balancer you can set the `NFLoadBalancerClassName` property for that Ribbon client namespace or override the `getLoadBalancerClass()` method in the [DefaultClientChannelManager](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/netty/connectionpool/DefaultClientChannelManager.java). Note that your class should extend [DynamicServerListLoadBalancer](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/DynamicServerListLoadBalancer.java).
+If you want to use your own custom load balancer you can set the `NFLoadBalancerClassName` property for that Ribbon client namespace or override the `getLoadBalancerClass()` method in the [DefaultClientChannelManager](https://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/netty/connectionpool/DefaultClientChannelManager.java). Note that your class should extend [DynamicServerListLoadBalancer](https://github.com/Netflix/ribbon/blob/master/ribbon-loadbalancer/src/main/java/com/netflix/loadbalancer/DynamicServerListLoadBalancer.java).
 
 Ribbon also allows you to configure the load balancing rule. For example, you can swap the `RoundRobinRule` for the `WeightedResponseTimeRule`, `AvailabilityFilteringRule`, or your own rule.
 
@@ -309,7 +309,7 @@ If an origin exceeds overall concurrency or per-host concurrency, Zuul will retu
 
 ## HTTP/2
 
-Zuul can run in HTTP/2 mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L109). In this mode, it requires an SSL cert and if you're going to run Zuul behind an ELB you'll have to use the TCP listener.
+Zuul can run in HTTP/2 mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L109). In this mode, it requires an SSL cert and if you're going to run Zuul behind an ELB you'll have to use the TCP listener.
 
 Relevant HTTP/2 properties:
 ```properties
@@ -321,7 +321,7 @@ server.http2.maxheaderlistsize                 // default: 32768
 
 ## Mutual TLS
 
-Zuul can run in Mutual TLS mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L133). In this mode, you'll have to have both an SSL cert and trust store for incoming certs. As with HTTP/2, you'll have to run this behind the TCP listener of the ELB.
+Zuul can run in Mutual TLS mode as demonstrated in the [sample app](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java#L133). In this mode, you'll have to have both an SSL cert and trust store for incoming certs. As with HTTP/2, you'll have to run this behind the TCP listener of the ELB.
 
 ## Proxy Protocol
 
@@ -346,6 +346,6 @@ String clientIp = channel.attr(SourceAddressChannelHandler.ATTR_SOURCE_ADDRESS).
 
 ## GZip
 
-Zuul comes with an outbound [GZipResponseFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) that will gzip outgoing responses. 
+Zuul comes with an outbound [GZipResponseFilter](https://github.com/Netflix/zuul/blob/master/zuul-core/src/main/java/com/netflix/zuul/filters/common/GZipResponseFilter.java) that will gzip outgoing responses. 
 
 It makes the decision based on content type, body size and whether the request `Accept-Encoding` header contains `gzip`.
