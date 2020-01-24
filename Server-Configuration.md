@@ -6,7 +6,7 @@ The currently supported server modes are:
 * HTTP/2 (requires TLS)
 * HTTP - Mutual TLS
 
-You can see an example of how they're configured in the [sample application](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java). You can run the different modes by changing the value of the `SERVER_TYPE` variable.
+You can see an example of how they're configured in the [sample application](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/java/com/netflix/zuul/sample/SampleServerStartup.java). You can run the different modes by changing the value of the `SERVER_TYPE` variable.
 
 ### HTTP
 
