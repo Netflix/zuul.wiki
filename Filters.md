@@ -28,9 +28,9 @@ Filters can be executed either synchronously or asynchronously. If your filter i
 
 However, in some cases you need to get some data from another service or a cache, or perhaps do some heavy computations. In these cases, you should not block the Netty threads and should use an async filter that returns an `Observable` wrapper for a response. For these filters you would extend the `HttpInboundFilter` or `HttpOutboundFilter`. 
 
-Example of a sync filter: [Routes](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/Routes.groovy)
+Example of a sync filter: [Routes](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/Routes.groovy)
 
-Example of an async filter: [SampleServiceFilter](https://github.com/Netflix/zuul/blob/2.1/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy)
+Example of an async filter: [SampleServiceFilter](https://github.com/Netflix/zuul/blob/master/zuul-sample/src/main/groovy/com/netflix/zuul/sample/filters/inbound/SampleServiceFilter.groovy)
 
 ## Extracting Body Content
 
