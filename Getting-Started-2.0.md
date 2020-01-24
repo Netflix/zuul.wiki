@@ -37,7 +37,7 @@ $ ./gradlew clean build
 
 ## Running
 
-You can run the [sample app](https://github.com/Netflix/zuul/tree/2.1/zuul-sample) with this command:
+You can run the [sample app](https://github.com/Netflix/zuul/tree/master/zuul-sample) with this command:
 
 ```
 $ ./gradlew run
