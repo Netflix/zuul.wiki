@@ -32,9 +32,9 @@ For more details: [[How We Use Zuul At Netflix]]
 
 Zuul 2.x components:
 
-* [zuul-core](https://github.com/Netflix/zuul/tree/2.1/zuul-core) - the core functionality of Zuul 2.0
+* [zuul-core](https://github.com/Netflix/zuul/tree/master/zuul-core) - the core functionality of Zuul 2.0
 
-* [zuul-sample](https://github.com/Netflix/zuul/tree/2.1/zuul-sample) - a sample driver application for Zuul 2.0
+* [zuul-sample](https://github.com/Netflix/zuul/tree/master/zuul-sample) - a sample driver application for Zuul 2.0
 
 Zuul 1.x components:
 
