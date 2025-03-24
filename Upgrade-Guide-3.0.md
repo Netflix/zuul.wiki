@@ -4,9 +4,9 @@ Zuul 3 has a similar underlying platform as Zuul 2, however we are removed suppo
 
 Key changes:
 
-* javax has been replaced with jakarta
-* zuul-groovy & groovy filter support has been removed
-* zuul-guice has been removed
+* `javax` has been replaced with `jakarta`
+* `zuul-groovy` & groovy filter support has been removed
+* `zuul-guice` has been removed
 * JDK v21+ support only
 
 ### javax to jakarta
@@ -25,7 +25,7 @@ The dynamic loading of groovy filters is no longer supported. You should migrate
 
 ### zuul-guice
 
-Guice module is no longer supported. We recommend using spring-boot as a dependency injection framework.
+Guice module is no longer provided. We recommend using spring-boot as a dependency injection framework.
 
 ### JDK v21 support
 
