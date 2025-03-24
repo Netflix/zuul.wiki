@@ -1,5 +1,26 @@
 * [[Home]]
 
+* Zuul 3.x
+  * [[Getting Started 3.0]]
+  * [[How It Works 3.0]]
+  * [[Server Configuration]]
+  * [[Filters]]
+  * [[Core Features]]
+    * [[Service Discovery|Core Features#service-discovery]]
+    * [[Load Balancing|Core Features#load-balancing]]
+    * [[Connection Pooling|Core Features#connection-pooling]]
+    * [[Status Categories|Core Features#status-categories]]
+    * [[Retries|Core Features#retries]]
+    * [[Request Passport|Core Features#request-passport]]
+    * [[Request Attempts|Core Features#request-attempts]]
+    * [[Origin Concurrency Protection|Core Features#origin-concurrency-protection]]
+    * [[HTTP/2|Core Features#http2]]
+    * [[Mutual TLS|Core Features#mutual-tls]]
+    * [[Proxy Protocol|Core Features#proxy-protocol]]
+    * [[GZip|Core Features#gzip]]
+  * [[Push Messaging]]
+  * [[Benchmarking]]
+
 * Zuul 2.x
   * [[Getting Started 2.0]]
   * [[How It Works 2.0]]
