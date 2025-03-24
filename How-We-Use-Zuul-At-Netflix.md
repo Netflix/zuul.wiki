@@ -1,4 +1,4 @@
-![zuul-physical-arch.png](http://netflix.github.io/zuul/images/zuul-physical-arch.png)
+![architecture](https://github.com/user-attachments/assets/4e27b81c-1d3e-4196-a11a-9c1980f9180c)
 
 ## Overview
 
