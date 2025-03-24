@@ -8,6 +8,7 @@ Key changes:
 * `zuul-groovy` & groovy filter support has been removed
 * `zuul-guice` has been removed
 * JDK v21+ support only
+* Numerous removal of unused code and tidying up via static analysis
 
 ### javax to jakarta
 
