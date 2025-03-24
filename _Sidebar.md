@@ -41,7 +41,6 @@
     * [[GZip|Core Features#gzip]]
   * [[Push Messaging]]
   * [[Benchmarking]]
-  * [[Coming Soon]]
 
 * Zuul 1.x
   * [[Getting Started]]
