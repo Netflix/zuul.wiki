@@ -2,6 +2,7 @@
 
 * Zuul 3.x
   * [[Getting Started 3.0]]
+  * [[Upgrade Guide 3.0]]
   * [[How It Works 3.0]]
   * [[Server Configuration]]
   * [[Filters]]
