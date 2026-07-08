@@ -14,4 +14,4 @@ The filters are where the core of the business logic happens for Zuul. They have
 
 There are also two types of filters: sync and async. Since we're running on an event loop, it's **CRITICAL** to never block in a filter. If you're going to block, do so in an async filter, on a separate threadpool -- otherwise you can use sync filters.
 
-For more information check out the [[Filters]] page.
+For more information check out the [[Filters Legacy|Filters-legacy]] page.

@@ -2,7 +2,7 @@
 
 Zuul is the front door for all requests from devices and web sites to the backend of the Netflix streaming application.  As an edge service application, Zuul is built to enable dynamic routing, monitoring, resiliency and security.  It also has the ability to route requests to multiple Amazon Auto Scaling Groups as appropriate.  
 
-To dive right in: [[Getting Started 3.0]]
+To dive right in: [[Getting Started 4.0]]
 
 
 ## Why did we build Zuul?
@@ -30,7 +30,7 @@ For more details: [[How We Use Zuul At Netflix]]
 
 ## Zuul Components
 
-Zuul 3.x and 2.x components:
+Zuul 4.x, 3.x and 2.x components:
 
 * [zuul-core](https://github.com/Netflix/zuul/tree/master/zuul-core) - the core functionality of Zuul
 
